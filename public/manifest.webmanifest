@@ -1,0 +1,32 @@
+{
+  "name": "CAMPUSCASH | HIT HALDIA",
+  "short_name": "CAMPUSCASH",
+  "description": "Your Campus. Your Money. Your Control. Exclusive personal finance & hostel expense companion for Haldia Institute of Technology students.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101512",
+  "theme_color": "#101512",
+  "categories": ["finance", "productivity", "education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

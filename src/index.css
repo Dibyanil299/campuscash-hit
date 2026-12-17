@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.light {
+  --bg-main: #F6F8F6;
+  --bg-secondary: #EEF2EF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F9FBFA;
+  --accent: #178A50;
+  --accent-fg: #FFFFFF;
+  --text-main: #18231C;
+  --text-secondary: #738078;
+  --border-hairline: rgba(24, 35, 28, 0.09);
+  --danger: #D9383A;
+  --warning: #C97A16;
+  --chart-grid: rgba(24, 35, 28, 0.07);
+}
+
+html.dark {
+  --bg-main: #101512;
+  --bg-secondary: #19221D;
+  --bg-card: #202C25;
+  --bg-elevated: #26352D;
+  --accent: #78E6A3;
+  --accent-fg: #0D1711;
+  --text-main: #F4F7F4;
+  --text-secondary: #929D96;
+  --border-hairline: rgba(244, 247, 244, 0.08);
+  --danger: #F26D6D;
+  --warning: #F2B55A;
+  --chart-grid: rgba(244, 247, 244, 0.07);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .cc-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .cc-card-interactive {
+    @apply cc-card transition-all duration-150;
+  }
+
+  .cc-card-interactive:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .cc-input {
+    width: 100%;
+    background-color: var(--bg-secondary);
+    color: var(--text-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .cc-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .cc-btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    transition: opacity 150ms ease, transform 120ms ease;
+  }
+
+  .cc-btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+
+  .cc-btn-primary:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .cc-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .cc-btn-secondary {
+    background-color: var(--bg-secondary);
+    color: var(--text-main);
+    border: 1px solid var(--border-hairline);
+    font-weight: 500;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .cc-btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-elevated);
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 9999px;
+}
